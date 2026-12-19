@@ -766,6 +766,17 @@ section { padding: 60px 0; }
     cursor: pointer;
 }
 
+/* Verificación anti-bots (Cloudflare Turnstile) */
+.contact-form .cf-turnstile {
+    margin-bottom: 20px;
+}
+
+.contact-form .turnstile-error {
+    margin-top: -10px;
+    color: #b3261e;
+    font-size: 0.85rem;
+}
+
 
 
 .privacy-link {

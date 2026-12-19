@@ -52,7 +52,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="Style.css?v=2.7">
+    <link rel="stylesheet" href="Style.css?v=2.8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
@@ -172,7 +172,7 @@
                     <h2>Suscribite a mi newsletter</h2>
                     <p>Recibí recetas, info, datos curiosos y promociones exclusivas.</p>
 
-                <form action="https://f28a9623.sibforms.com/serve/MUIFAM1aWLKb3nrw_8irdVR1s9SM8wlEp10TOlaxYtBzxBjr_DREOceJdr1uxgqRvqgp5NL0fH1Nu-6IZSpwLkC4q84SlPW7kvEaHnwT5vqY250izDtKPT5jL6TUdsSjJ5jPmBvXLbwAq232_ow9oSa9bBE8Tr0SRjb9_3BUo0kClBtlO3ebczkcM0AaKnyVxihJJe-qVOTuoa2gzA==" method="POST">
+                <form id="newsletter-form" action="https://f28a9623.sibforms.com/serve/MUIFAM1aWLKb3nrw_8irdVR1s9SM8wlEp10TOlaxYtBzxBjr_DREOceJdr1uxgqRvqgp5NL0fH1Nu-6IZSpwLkC4q84SlPW7kvEaHnwT5vqY250izDtKPT5jL6TUdsSjJ5jPmBvXLbwAq232_ow9oSa9bBE8Tr0SRjb9_3BUo0kClBtlO3ebczkcM0AaKnyVxihJJe-qVOTuoa2gzA==" method="POST">
             
                 <div class="input-group">
                     <label for="FIRSTNAME">Nombre Completo</label>
@@ -191,6 +191,10 @@
                         <a href="politica-de-privacidad.html" class="privacy-link">política de privacidad</a>.
                     </label>
                 </div>
+
+                <!-- Verificación anti-bots (Cloudflare Turnstile). Brevo valida el token con la Secret Key cargada en el formulario. -->
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAG3ib2GvY0S8Pumx" data-language="es" data-theme="light" data-size="flexible"></div>
+                <p class="turnstile-error" id="turnstile-error" hidden>Falta completar la verificación de seguridad. Si no la ves, recargá la página.</p>
 
                 <input type="text" name="email_address_check" value="" style="display:none;">
                 <input type="hidden" name="locale" value="es">
@@ -256,6 +260,7 @@
     </a>
 </footer>
 
-<script src="script.js?v=1.0"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="script.js?v=1.1"></script>
 </body>
 </html>

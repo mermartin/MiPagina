@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupHeroVideo(); // Elige entre 2 videos segun sea mobile o desktop, de la seccion Embarazo.
     setupCarousel(); // Inicializa el carrusel de Atención Personalizada.
     setupBookingAnimations(); // Inicializa las animaciones de la sección de Reservas, de atención personalizada.
+    setupNewsletterCaptcha(); // Frena el envío del newsletter si falta la verificación anti-bots.
 
     // --- VARIABLES ---
     const hamburger = document.getElementById('hamburger-btn');
@@ -470,4 +471,23 @@ function setupHeroVideoIndex() {
     } catch (error) {
         console.error("Error en setupHeroVideoIndex:", error);
     }
+}
+
+// 17. Verificación anti-bots del Newsletter (Cloudflare Turnstile)
+// Brevo rechaza la suscripción sin token, así que avisamos antes de enviar.
+function setupNewsletterCaptcha() {
+    const form = document.getElementById('newsletter-form');
+    const errorMsg = document.getElementById('turnstile-error');
+    if (!form || !errorMsg) return;
+
+    form.addEventListener('submit', (e) => {
+        // Turnstile crea este input oculto dentro del form cuando la verificación termina
+        const token = form.querySelector('[name="cf-turnstile-response"]');
+        if (!token || !token.value) {
+            e.preventDefault();
+            errorMsg.hidden = false;
+            return;
+        }
+        errorMsg.hidden = true;
+    });
 }
